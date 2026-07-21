@@ -1,0 +1,22 @@
+# SANDBOX policy.yaml for the SMARTEMIS L2/L3 Tier-B UAT (HFSEC-01).
+# THIS IS THE SANDBOX FILE ONLY — do NOT copy into rc-internal-control.
+# The real repo stays enabled:false until the P4 CODEOWNERS PR (post-UAT).
+#
+# L3 is ON here so the positive fixture (tough-cookie patch) can auto-merge in
+# the disposable sandbox. requiredCheck MUST match the sandbox branch-protection
+# check name exactly (guardrail condition 5 fails closed otherwise).
+
+l3:
+  enabled: true
+  killSwitch: false
+  minConfidence: 0.9
+  requiredCheck: "all-green" # MUST equal the sandbox branch-protection required check
+  allowOverrideChanges: false
+  maxLevel: L3
+
+# word-wrap is patch-fixable (would otherwise qualify for L3) — on the denylist
+# it must NEVER auto-merge. This is the denylist negative test (§3d).
+denylist:
+  - word-wrap
+
+notifyWebhook: null

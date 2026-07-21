@@ -1,0 +1,24 @@
+name: CI
+
+# Sandbox CI for the SMARTEMIS L2/L3 UAT. Emits a status check named exactly
+# "all-green" so branch protection can require it and SMARTEMIS guardrail
+# condition 5 (named required check) can match it. Deliberately trivial — the
+# UAT tests the SMARTEMIS gate, not this app.
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  all-green:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Install
+        run: npm install
+      - name: Smoke run
+        run: node src/index.js
